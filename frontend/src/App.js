@@ -8,6 +8,7 @@ const ServicesPage = React.lazy(() => import("./pages/ServicesPage"));
 const FeaturesPage = React.lazy(() => import("./pages/FeaturesPage"));
 const PricingPage = React.lazy(() => import("./pages/PricingPage"));
 const ContactPage = React.lazy(() => import("./pages/ContactPage"));
+const AboutPage = React.lazy(() => import("./pages/AboutPage"));
 
 // Loading Component
 const PageLoader = () => (
@@ -31,6 +32,7 @@ function App() {
               <Route path="/features" element={<FeaturesPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/about" element={<AboutPage />} />
             </Routes>
           </main>
         </Suspense>
