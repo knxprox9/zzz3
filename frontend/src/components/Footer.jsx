@@ -13,35 +13,36 @@ import {
   Zap,
   MessageCircle,
   ArrowRight,
+  ChevronDown,
 } from 'lucide-react';
 import { footerConfig } from '../config/footer.config';
 
 const ActionStrip = () => {
   const { actionStrip } = footerConfig;
   return (
-    <div className="bg-gray-50 border-b border-gray-200">
+    <div className="bg-gray-50 border-b border-gray-200" role="region" aria-label="شريط الإجراءات للتواصل السريع">
       <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
         <div className="flex items-center gap-4 text-gray-700">
-          <a href={actionStrip.phoneHref} className="flex items-center gap-2 hover:text-yellow-700">
+          <a href={actionStrip.phoneHref} className="flex items-center gap-2 hover:text-yellow-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
             <Phone className="w-4 h-4" />
             <span dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'embed' }}>77 999 5884</span>
           </a>
-          <span className="hidden sm:inline text-gray-300">|</span>
-          <a href={actionStrip.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-green-600">
+          <span className="hidden sm:inline text-gray-300" aria-hidden>│</span>
+          <a href={actionStrip.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
             <MessageCircle className="w-4 h-4" />
             واتساب
           </a>
-          <span className="hidden sm:inline text-gray-300">|</span>
-          <a href={actionStrip.emailHref} className="flex items-center gap-2 hover:text-yellow-700">
+          <span className="hidden sm:inline text-gray-300" aria-hidden>│</span>
+          <a href={actionStrip.emailHref} className="flex items-center gap-2 hover:text-yellow-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
             <Mail className="w-4 h-4" />
             بريد
           </a>
         </div>
         <div className="flex items-center gap-3 text-gray-600">
-          <span className="hidden sm:inline">{actionStrip.hours}</span>
+          <span className="hidden sm:inline" aria-label="ساعات العمل">{actionStrip.hours}</span>
           <Link
             to={actionStrip.quickCta.to}
-            className="inline-flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
+            className="inline-flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
           >
             {actionStrip.quickCta.label}
             <ArrowRight className="w-4 h-4" />
@@ -66,7 +67,7 @@ const Newsletter = () => {
   };
 
   return (
-    <div className="bg-gradient-to-r from-yellow-600 to-orange-600 py-12">
+    <div className="bg-gradient-to-r from-yellow-600 to-orange-600 py-12" role="region" aria-label="النشرة البريدية">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-2xl font-bold mb-2 text-white">{newsletter.title}</h2>
         <p className="text-white/90 mb-6">{newsletter.description}</p>
@@ -79,14 +80,16 @@ const Newsletter = () => {
             className={`flex-1 px-4 py-3 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-200 ${status === 'error' ? 'ring-2 ring-red-300' : ''}`}
             aria-invalid={status === 'error'}
             aria-describedby="newsletter-help"
+            aria-label="البريد الإلكتروني"
           />
-          <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors" aria-label="اشتراك في النشرة">
+          <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60" aria-label="اشتراك في النشرة">
             اشتراك
           </button>
         </form>
         <p id="newsletter-help" className="mt-2 text-white/80 text-xs">
           {newsletter.privacyNote}
         </p>
+        <p className="sr-only" aria-live="polite">{status === 'ok' ? 'تم الاشتراك بنجاح' : status === 'error' ? 'الرجاء إدخال بريد صحيح' : ''}</p>
         {status === 'ok' && (
           <p className="text-white mt-2 text-sm">تم استلام بريدك بنجاح.</p>
         )}
@@ -101,19 +104,19 @@ const Newsletter = () => {
 const TrustBar = () => {
   const { trust } = footerConfig;
   return (
-    <div className="bg-gray-100 py-8">
+    <div className="bg-gray-100 py-8" role="region" aria-label="شعارات الثقة والحماية">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
           <div className="flex items-center justify-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-green-600" />
+            <ShieldCheck className="w-6 h-6 text-green-600" aria-hidden />
             <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'ssl')?.label}</span>
           </div>
           <div className="flex items-center justify-center gap-3">
-            <Activity className="w-6 h-6 text-yellow-600" />
+            <Activity className="w-6 h-6 text-yellow-600" aria-hidden />
             <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'uptime')?.label}</span>
           </div>
           <div className="flex items-center justify-center gap-3">
-            <Zap className="w-6 h-6 text-orange-500" />
+            <Zap className="w-6 h-6 text-orange-500" aria-hidden />
             <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'instant')?.label}</span>
           </div>
         </div>
@@ -123,12 +126,12 @@ const TrustBar = () => {
   );
 };
 
-const ColumnsGrid = () => {
+const ColumnsGridDesktop = () => {
   const { links, brand, social } = footerConfig;
   const socials = [Facebook, Twitter, Instagram, Youtube];
 
   return (
-    <div className="py-14">
+    <div className="py-14 hidden md:block" role="navigation" aria-label="روابط التذييل">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
           {/* Brand */}
@@ -169,7 +172,7 @@ const ColumnsGrid = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.name}
-                    className={`w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 transition-colors hover:text-yellow-500`}
+                    className={`w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 transition-colors hover:text-yellow-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500`}
                   >
                     <Icon className="w-5 h-5" />
                   </a>
@@ -180,34 +183,75 @@ const ColumnsGrid = () => {
 
           {/* Columns */}
           {[links.services, links.accounts, links.support].map((col) => (
-            <div key={col.title}>
+            <nav key={col.title} aria-label={col.title}>
               <h3 className="text-lg font-semibold mb-6 text-yellow-500">{col.title}</h3>
               <ul className="space-y-3">
                 {col.items.map((link) => (
                   <li key={link.name}>
-                    <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors">
+                    <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
                       {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
           {/* Legal */}
-          <div>
+          <nav aria-label={links.legal.title}>
             <h3 className="text-lg font-semibold mb-6 text-yellow-500">{links.legal.title}</h3>
             <ul className="space-y-3">
               {links.legal.items.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors text-sm">
+                  <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
+      </div>
+    </div>
+  );
+};
+
+const ColumnsAccordionMobile = () => {
+  const { links } = footerConfig;
+  const groups = [links.services, links.accounts, links.support, links.legal];
+  const [open, setOpen] = useState(null);
+
+  return (
+    <div className="py-6 md:hidden" role="navigation" aria-label="روابط التذييل للجوال">
+      <div className="container mx-auto px-4">
+        {groups.map((col, idx) => {
+          const id = `footer-acc-${idx}`;
+          const isOpen = open === idx;
+          return (
+            <div key={col.title} className="border-b border-gray-800/40">
+              <button
+                className="w-full flex items-center justify-between py-3 text-left text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+                aria-expanded={isOpen}
+                aria-controls={id}
+                onClick={() => setOpen(isOpen ? null : idx)}
+              >
+                <span className="font-semibold">{col.title}</span>
+                <ChevronDown className={`w-5 h-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
+              </button>
+              <div id={id} hidden={!isOpen} className="pb-3">
+                <ul className="space-y-2">
+                  {col.items.map((link) => (
+                    <li key={link.name}>
+                      <Link to={link.path} className="block py-1 text-gray-300 hover:text-yellow-400">
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -216,11 +260,11 @@ const ColumnsGrid = () => {
 const QuickLinks = () => {
   const { quickLinks } = footerConfig;
   return (
-    <div className="bg-gray-800/70 py-4">
+    <div className="bg-gray-800/70 py-4" role="navigation" aria-label="روابط سريعة">
       <div className="container mx-auto px-4">
         <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
           {quickLinks.map((q) => (
-            <Link key={q.name} to={q.path} className="text-gray-200 hover:text-yellow-400">
+            <Link key={q.name} to={q.path} className="text-gray-200 hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded">
               {q.name}
             </Link>
           ))}
@@ -244,15 +288,48 @@ const BottomBar = () => {
   );
 };
 
+const MobileCTABar = () => {
+  const { actionStrip } = footerConfig;
+  return (
+    <div className="fixed md:hidden bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200" role="region" aria-label="شريط إجراءات الجوال">
+      <div className="px-4 py-2 flex items-center justify-between gap-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.5rem)' }}>
+        <a
+          href={actionStrip.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-green-500 text-white font-medium shadow hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+          aria-label="تواصل واتساب"
+        >
+          <MessageCircle className="w-5 h-5" />
+          واتساب
+        </a>
+        <Link
+          to={actionStrip.quickCta.to}
+          className="flex-1 inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-yellow-500 text-white font-medium shadow hover:bg-yellow-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+          aria-label="شحن سريع"
+        >
+          شحن سريع
+          <ArrowRight className="w-5 h-5" />
+        </Link>
+      </div>
+    </div>
+  );
+};
+
 const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white" role="contentinfo" aria-label="تذييل الموقع">
       <ActionStrip />
       <Newsletter />
       <TrustBar />
-      <ColumnsGrid />
+      {/* Desktop layout */}
+      <ColumnsGridDesktop />
+      {/* Mobile accordion */}
+      <ColumnsAccordionMobile />
       <QuickLinks />
       <BottomBar />
+      {/* Mobile CTA fixed bar */}
+      <MobileCTABar />
     </footer>
   );
 };
