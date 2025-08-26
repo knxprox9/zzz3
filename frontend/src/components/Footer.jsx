@@ -1,241 +1,258 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Facebook, 
-  Twitter, 
-  Instagram, 
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Twitter,
+  Instagram,
   Youtube,
-  Smartphone,
-  Shield,
-  Award,
-  Users,
-  Zap
+  ShieldCheck,
+  Activity,
+  Zap,
+  MessageCircle,
+  ArrowRight,
 } from 'lucide-react';
+import { footerConfig } from '../config/footer.config';
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+const ActionStrip = () => {
+  const { actionStrip } = footerConfig;
+  return (
+    <div className="bg-gray-50 border-b border-gray-200">
+      <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+        <div className="flex items-center gap-4 text-gray-700">
+          <a href={actionStrip.phoneHref} className="flex items-center gap-2 hover:text-yellow-700">
+            <Phone className="w-4 h-4" />
+            <span dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'embed' }}>77 999 5884</span>
+          </a>
+          <span className="hidden sm:inline text-gray-300">|</span>
+          <a href={actionStrip.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-green-600">
+            <MessageCircle className="w-4 h-4" />
+            واتساب
+          </a>
+          <span className="hidden sm:inline text-gray-300">|</span>
+          <a href={actionStrip.emailHref} className="flex items-center gap-2 hover:text-yellow-700">
+            <Mail className="w-4 h-4" />
+            بريد
+          </a>
+        </div>
+        <div className="flex items-center gap-3 text-gray-600">
+          <span className="hidden sm:inline">{actionStrip.hours}</span>
+          <Link
+            to={actionStrip.quickCta.to}
+            className="inline-flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
+          >
+            {actionStrip.quickCta.label}
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-  const footerLinks = {
-    services: [
-      { name: 'بطاقات الدفع المسبق', path: '/services/prepaid-cards' },
-      { name: 'شحن الألعاب', path: '/services/gaming' },
-      { name: 'العملات الرقمية', path: '/services/crypto' },
-      { name: 'الاشتراكات الرقمية', path: '/services/subscriptions' }
-    ],
-    company: [
-      { name: 'من نحن', path: '/about' },
-      { name: 'فريق العمل', path: '/team' },
-      { name: 'الوظائف', path: '/careers' },
-      { name: 'الشركاء والوكلاء', path: '/partners' }
-    ],
-    support: [
-      { name: 'مركز المساعدة', path: '/help-center' },
-      { name: 'الأسئلة الشائعة', path: '/faq' },
-      { name: 'اتصل بنا', path: '/contact' },
-      { name: 'الدعم الفني', path: '/technical-support' }
-    ],
-    legal: [
-      { name: 'سياسة الخصوصية', path: '/privacy-policy' },
-      { name: 'الشروط والأحكام', path: '/terms-conditions' },
-      { name: 'سياسة الاسترداد', path: '/refund-policy' },
-      { name: 'إخلاء المسؤولية', path: '/disclaimer' }
-    ]
+const Newsletter = () => {
+  const { newsletter } = footerConfig;
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState(null); // 'ok' | 'error'
+  const isValid = useMemo(() => /.+@.+\..+/.test(email), [email]);
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (!isValid) { setStatus('error'); return; }
+    setStatus('ok');
+    setTimeout(() => setStatus(null), 2500);
   };
 
-  const socialLinks = [
-    { name: 'Facebook', icon: Facebook, url: 'https://facebook.com', color: 'hover:text-yellow-600' },
-    { name: 'Twitter', icon: Twitter, url: 'https://twitter.com', color: 'hover:text-yellow-600' },
-    { name: 'Instagram', icon: Instagram, url: 'https://instagram.com', color: 'hover:text-orange-600' },
-    { name: 'Youtube', icon: Youtube, url: 'https://youtube.com', color: 'hover:text-orange-600' }
-  ];
+  return (
+    <div className="bg-gradient-to-r from-yellow-600 to-orange-600 py-12">
+      <div className="container mx-auto px-4 text-center">
+        <h2 className="text-2xl font-bold mb-2 text-white">{newsletter.title}</h2>
+        <p className="text-white/90 mb-6">{newsletter.description}</p>
+        <form onSubmit={onSubmit} className="max-w-md mx-auto flex gap-3" noValidate>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="أدخل بريدك الإلكتروني"
+            className={`flex-1 px-4 py-3 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-200 ${status === 'error' ? 'ring-2 ring-red-300' : ''}`}
+            aria-invalid={status === 'error'}
+            aria-describedby="newsletter-help"
+          />
+          <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors" aria-label="اشتراك في النشرة">
+            اشتراك
+          </button>
+        </form>
+        <p id="newsletter-help" className="mt-2 text-white/80 text-xs">
+          {newsletter.privacyNote}
+        </p>
+        {status === 'ok' && (
+          <p className="text-white mt-2 text-sm">تم استلام بريدك بنجاح.</p>
+        )}
+        {status === 'error' && (
+          <p className="text-red-100 mt-2 text-sm">الرجاء إدخال بريد صحيح.</p>
+        )}
+      </div>
+    </div>
+  );
+};
 
-  // إحصائيات مخصصة للدفع الإلكتروني
-  const stats = [
-    { icon: Zap, number: '120K+', label: 'عملية شحن' },
-    { icon: Smartphone, number: '2K+', label: 'بطاقة/رمز رقمي' },
-    { icon: Award, number: '300+', label: 'شريك' },
-    { icon: Shield, number: '99.9%', label: 'وقت تشغيل' }
-  ];
+const TrustBar = () => {
+  const { trust } = footerConfig;
+  return (
+    <div className="bg-gray-100 py-8">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div className="flex items-center justify-center gap-3">
+            <ShieldCheck className="w-6 h-6 text-green-600" />
+            <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'ssl')?.label}</span>
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <Activity className="w-6 h-6 text-yellow-600" />
+            <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'uptime')?.label}</span>
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <Zap className="w-6 h-6 text-orange-500" />
+            <span className="text-gray-800 font-medium">{trust.badges.find(b => b.key === 'instant')?.label}</span>
+          </div>
+        </div>
+        <p className="text-center text-gray-600 mt-3 text-sm">{trust.antiFraud}</p>
+      </div>
+    </div>
+  );
+};
+
+const ColumnsGrid = () => {
+  const { links, brand, social } = footerConfig;
+  const socials = [Facebook, Twitter, Instagram, Youtube];
 
   return (
-    <footer className="bg-gray-900 text-white">
-      {/* Newsletter Section */}
-      <div className="bg-gradient-to-r from-yellow-600 to-orange-600 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h3 className="text-2xl font-bold mb-4">اشترك لتصلك العروض</h3>
-          <p className="text-lg mb-8 opacity-90">
-            انضم إلى قائمتنا البريدية لتصلك أحدث العروض على الشحن والبطاقات الرقمية
-          </p>
-          <div className="max-w-md mx-auto flex gap-4">
-            <input
-              type="email"
-              placeholder="أدخل بريدك الإلكتروني"
-              className="flex-1 px-4 py-3 rounded-lg text-gray-900 placeholder-gray-500 border-none outline-none"
-            />
-            <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors">
-              اشتراك
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Section */}
-      <div className="bg-gray-800 py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-500 rounded-full mb-4">
-                  <stat.icon className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-yellow-500 mb-2">{stat.number}</div>
-                <div className="text-gray-300">{stat.label}</div>
+    <div className="py-14">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
+          {/* Brand */}
+          <div className="lg:col-span-2 text-center">
+            <div className="flex items-center gap-3 mb-6 justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-xl">أ</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer Content */}
-      <div className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
-            {/* Brand Section */}
-            <div className="lg:col-span-2 text-center">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">أ</span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold">الأسطورة أونلاين</h2>
-                  <p className="text-gray-400 text-sm">حلول الدفع الإلكتروني والشحن</p>
-                </div>
+              <div>
+                <h2 className="text-xl font-bold">{brand.name}</h2>
+                <p className="text-gray-400 text-sm">{brand.tagline}</p>
               </div>
-              
-              <p className="text-gray-300 mb-6 leading-relaxed">
-                نحن الأسطورة أونلاين، منصة متخصصة في الشحن والدفع الإلكتروني: الاتصالات، الألعاب، البطاقات الرقمية، والاشتراكات.
-                نقدم خدمات آمنة وسريعة على مدار الساعة لجميع عملائنا الكرام.
-              </p>
-
-              <div className="space-y-3 justify-center items-center inline-flex flex-col">
-                <a
-                  href="tel:+967779995884"
-                  aria-label="اتصال على +967 77 999 5884"
-                  className="flex items-center gap-3 text-gray-300 hover:text-yellow-400 transition-colors"
-                  onClick={(e) => { if (window.innerWidth >= 768) { e.preventDefault(); } }}
-                >
-                  <Phone className="w-5 h-5 text-yellow-500" />
-                  <span dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'embed' }}>77 999 5884</span>
-                </a>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-yellow-500" />
-                  <span className="text-gray-300">info@legend-online.com</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-yellow-500" />
-                  <span className="text-gray-300">اليمن - حضرموت - الوديعة</span>
-                </div>
+            </div>
+            <p className="text-gray-300 mb-6 leading-relaxed max-w-xl mx-auto">
+              {brand.description}
+            </p>
+            <div className="space-y-2 justify-center items-center inline-flex flex-col">
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-yellow-500" />
+                <span dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'embed' }}>{brand.phones[0]}</span>
               </div>
-
-              <div className="flex gap-4 mt-6 justify-center">
-                {socialLinks.map((social, index) => (
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-yellow-500" />
+                <span className="text-gray-300">{brand.emails[0]}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-yellow-500" />
+                <span className="text-gray-300">{brand.address}</span>
+              </div>
+            </div>
+            <div className="flex gap-4 mt-6 justify-center">
+              {social.map((s, i) => {
+                const Icon = socials[i] || Facebook;
+                return (
                   <a
-                    key={index}
-                    href={social.url}
+                    key={s.name}
+                    href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 transition-colors ${social.color}`}
+                    aria-label={s.name}
+                    className={`w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 transition-colors hover:text-yellow-500`}
                   >
-                    <social.icon className="w-5 h-5" />
+                    <Icon className="w-5 h-5" />
                   </a>
-                ))}
-              </div>
+                );
+              })}
             </div>
+          </div>
 
-            {/* Services Links */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 text-yellow-500">الخدمات</h3>
+          {/* Columns */}
+          {[links.services, links.accounts, links.support].map((col) => (
+            <div key={col.title}>
+              <h3 className="text-lg font-semibold mb-6 text-yellow-500">{col.title}</h3>
               <ul className="space-y-3">
-                {footerLinks.services.map((link, index) => (
-                  <li key={index}>
-                    <Link 
-                      to={link.path} 
-                      className="text-gray-300 hover:text-yellow-500 transition-colors"
-                    >
+                {col.items.map((link) => (
+                  <li key={link.name}>
+                    <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors">
                       {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
+          ))}
 
-            {/* Company Links */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 text-yellow-500">الشركة</h3>
-              <ul className="space-y-3">
-                {footerLinks.company.map((link, index) => (
-                  <li key={index}>
-                    <Link 
-                      to={link.path} 
-                      className="text-gray-300 hover:text-yellow-500 transition-colors"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Support Links */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 text-yellow-500">الدعم</h3>
-              <ul className="space-y-3">
-                {footerLinks.support.map((link, index) => (
-                  <li key={index}>
-                    <Link 
-                      to={link.path} 
-                      className="text-gray-300 hover:text-yellow-500 transition-colors"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              
-              <h4 className="text-md font-semibold mt-8 mb-4 text-yellow-500">القانونية</h4>
-              <ul className="space-y-3">
-                {footerLinks.legal.map((link, index) => (
-                  <li key={index}>
-                    <Link 
-                      to={link.path} 
-                      className="text-gray-300 hover:text-yellow-500 transition-colors text-sm"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Legal */}
+          <div>
+            <h3 className="text-lg font-semibold mb-6 text-yellow-500">{links.legal.title}</h3>
+            <ul className="space-y-3">
+              {links.legal.items.map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-gray-300 hover:text-yellow-500 transition-colors text-sm">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
+    </div>
+  );
+};
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-800 py-6">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center justify-center gap-4">
-            <p className="text-gray-400 text-center md:text-right">
-              © {currentYear} الأسطورة أونلاين. جميع الحقوق محفوظة.
-            </p>
-            <div className="flex items-center gap-6 text-sm text-gray-400">
-              <span>صُنع بـ ❤️ في اليمن - حضرموت - الوديعة</span>
-            </div>
-          </div>
+const QuickLinks = () => {
+  const { quickLinks } = footerConfig;
+  return (
+    <div className="bg-gray-800/70 py-4">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
+          {quickLinks.map((q) => (
+            <Link key={q.name} to={q.path} className="text-gray-200 hover:text-yellow-400">
+              {q.name}
+            </Link>
+          ))}
         </div>
       </div>
+    </div>
+  );
+};
+
+const BottomBar = () => {
+  const year = new Date().getFullYear();
+  return (
+    <div className="border-t border-gray-800 py-6">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col items-center justify-center gap-4">
+          <p className="text-gray-400 text-center">© {year} الأسطورة أونلاين. جميع الحقوق محفوظة.</p>
+          <div className="text-gray-400 text-sm">صُنع بـ ❤️ في اليمن - حضرموت - الوديعة</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer className="bg-gray-900 text-white" role="contentinfo" aria-label="تذييل الموقع">
+      <ActionStrip />
+      <Newsletter />
+      <TrustBar />
+      <ColumnsGrid />
+      <QuickLinks />
+      <BottomBar />
     </footer>
   );
 };
