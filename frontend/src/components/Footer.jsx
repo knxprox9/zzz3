@@ -246,46 +246,15 @@ const BottomBar = () => {
   );
 };
 
-const MobileCTABar = () => {
-  const { actionStrip } = footerConfig;
-  return (
-    <div className="fixed md:hidden bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200" role="region" aria-label="شريط إجراءات الجوال">
-      <div className="px-4 py-2 flex items-center justify-between gap-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.5rem)' }}>
-        <a
-          href={actionStrip.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-green-500 text-white font-medium shadow hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
-          aria-label="تواصل واتساب"
-        >
-          <MessageCircle className="w-5 h-5" />
-          واتساب
-        </a>
-        <Link
-          to={actionStrip.quickCta.to}
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-yellow-500 text-white font-medium shadow hover:bg-yellow-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
-          aria-label="شحن سريع"
-        >
-          شحن سريع
-          <ArrowRight className="w-5 h-5" />
-        </Link>
-      </div>
-    </div>
-  );
-};
-
 const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white" role="contentinfo" aria-label="تذييل الموقع">
       <ActionStrip />
       <Newsletter />
       <TrustBar />
-      {/* Grid for all viewports (بدون أكورديون) */}
       <ColumnsGrid />
       <QuickLinks />
       <BottomBar />
-      {/* Mobile CTA fixed bar */}
-      <MobileCTABar />
     </footer>
   );
 };
