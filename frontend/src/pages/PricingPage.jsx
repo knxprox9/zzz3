@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Smartphone,
   Globe,
-  Palette,
   Shield,
   Zap,
   Crown
@@ -18,76 +17,67 @@ import Footer from '../components/Footer';
 const PricingPage = () => {
   const [isAnnual, setIsAnnual] = useState(false);
 
+  // باقات مناسبة لمنصة دفع إلكتروني (حسابات/عمولات) بدل باقات "تطوير تطبيقات"
   const pricingPlans = [
     {
-      name: 'الباقة الأساسية',
+      name: 'الحزمة الأساسية (أفراد)',
       icon: Zap,
-      price: isAnnual ? '8,000' : '1,000',
+      price: isAnnual ? '0' : '0',
       period: isAnnual ? 'سنوياً' : 'شهرياً',
-      originalPrice: isAnnual ? '12,000' : '1,500',
-      description: 'مثالية للشركات الناشئة والمشاريع الصغيرة',
+      originalPrice: '',
+      description: 'مثالية للمستخدمين الأفراد لشحن الرصيد والبطاقات الرقمية',
       popular: false,
       features: [
-        'تطبيق واحد (iOS أو Android)',
-        'تصميم أساسي للواجهات',
-        'دعم فني أساسي',
-        'تحديثات شهرية',
-        'مساحة تخزين 5 جيجا',
-        'تقارير أساسية'
+        'شحن الاتصالات يمن موبايل / YOU',
+        'شحن الألعاب الشهيرة',
+        'بطاقات رقمية أساسية',
+        'تأكيد فوري للطلب',
+        'دعم أساسي'
       ],
       notIncluded: [
-        'تطبيق لكلا النظامين',
-        'تصميم متقدم',
-        'دعم فني مستمر',
-        'ميزات أمان متقدمة'
+        'نسب عمولة للوكلاء',
+        'لوحة تقارير متقدمة'
       ],
       color: 'from-gray-400 to-gray-600'
     },
     {
-      name: 'الباقة المتقدمة',
+      name: 'حساب تاجر',
       icon: Crown,
-      price: isAnnual ? '20,000' : '2,500',
+      price: isAnnual ? '20000' : '2500',
       period: isAnnual ? 'سنوياً' : 'شهرياً',
-      originalPrice: isAnnual ? '30,000' : '3,500',
-      description: 'الأنسب للشركات المتوسطة والمشاريع المتطورة',
+      originalPrice: isAnnual ? '30000' : '3500',
+      description: 'الأنسب للمتاجر والوكلاء الصغار مع مزايا تشغيلية وعمولات أفضل',
       popular: true,
       features: [
-        'تطبيق لكلا النظامين (iOS & Android)',
-        'تصميم متقدم وجذاب',
-        'دعم فني مستمر 24/7',
-        'تحديثات أسبوعية',
-        'مساحة تخزين 50 جيجا',
-        'تقارير وتحليلات متقدمة',
-        'ميزات أمان متقدمة',
-        'تكامل مع الأنظمة الخارجية'
+        'لوحة تاجر لإدارة الطلبات',
+        'تقارير عمليات ومبيعات',
+        'نسب عمولة تفضيلية',
+        'دعم فني 24/7',
+        'حدود أعلى للشحن',
+        'عروض وخصومات دورية',
+        'تنبيهات حالة الطلب',
+        'إضافة مزوّدين متعددين'
       ],
       notIncluded: [
-        'خدمات التسويق الرقمي',
-        'استشارات مخصصة'
+        'علامة بيضاء متقدمة'
       ],
       color: 'from-yellow-400 to-orange-500'
     },
     {
-      name: 'الباقة الاحترافية',
+      name: 'حساب وكيل',
       icon: Shield,
-      price: isAnnual ? '40,000' : '5,000',
+      price: isAnnual ? '40000' : '5000',
       period: isAnnual ? 'سنوياً' : 'شهرياً',
-      originalPrice: isAnnual ? '60,000' : '7,000',
-      description: 'للشركات الكبيرة والمشاريع المعقدة',
+      originalPrice: isAnnual ? '60000' : '7000',
+      description: 'للوكلاء المعتمدين وحجم عمليات كبير مع أولوية تنفيذ ودعم موسّع',
       popular: false,
       features: [
-        'حلول مخصصة ومتكاملة',
-        'تصميم حصري ومتميز',
-        'فريق مخصص لمشروعك',
-        'دعم فني وأولوية عالية',
-        'تحديثات يومية حسب الحاجة',
-        'مساحة تخزين غير محدودة',
-        'تحليلات وتقارير شاملة',
-        'أمان متقدم ومراقبة مستمرة',
-        'تكامل شامل مع جميع الأنظمة',
-        'خدمات التسويق الرقمي',
-        'استشارات تقنية مخصصة',
-        'تدريب الفريق'
+        'أولوية في التنفيذ',
+        'نسب عمولة أعلى',
+        'حدود تشغيل موسّعة',
+        'تقارير تفصيلية متقدمة',
+        'مدير حساب مخصص',
+        'تكامل API (قريباً)'
       ],
       notIncluded: [],
       color: 'from-orange-400 to-orange-600'
@@ -97,46 +87,46 @@ const PricingPage = () => {
   const addOnServices = [
     {
       icon: Smartphone,
-      name: 'تطوير تطبيق إضافي',
-      price: '15,000',
-      description: 'تطوير تطبيق إضافي لنظام iOS أو Android'
+      name: 'تفعيل مزوّدين إضافيين',
+      price: 'حسب الاتفاق',
+      description: 'إضافة باقات/مزودين جدد إلى حسابك'
     },
     {
       icon: Globe,
-      name: 'موقع إلكتروني متكامل',
-      price: '8,000',
-      description: 'تطوير موقع إلكتروني متجاوب ومتكامل'
-    },
-    {
-      icon: Palette,
-      name: 'إعادة تصميم الهوية',
-      price: '5,000',
-      description: 'تصميم هوية بصرية جديدة ومتكاملة'
+      name: 'إعداد قنوات دفع',
+      price: 'حسب الاتفاق',
+      description: 'تجهيز بوابات الدفع والربط البنكي'
     },
     {
       icon: Shield,
-      name: 'تدقيق أمني شامل',
-      price: '3,000',
-      description: 'فحص أمني شامل وتقرير مفصل'
+      name: 'علامة تجارية بيضاء',
+      price: 'حسب الاتفاق',
+      description: 'واجهة مخصصة وهوية خاصة لنشاطك'
+    },
+    {
+      icon: Zap,
+      name: 'تدريب الفريق',
+      price: 'حسب الاتفاق',
+      description: 'جلسات تدريب على لوحة التحكم والعمليات'
     }
   ];
 
   const faqs = [
     {
-      question: 'ما الفرق بين الاشتراك الشهري والسنوي؟',
-      answer: 'الاشتراك السنوي يوفر خصماً يصل إلى 33% من التكلفة الإجمالية مقارنة بالاشتراك الشهري، بالإضافة إلى ميزات إضافية.'
+      question: 'ما الفرق بين الحساب الشخصي وحساب التاجر؟',
+      answer: 'الحساب الشخصي مناسب للاستخدام الفردي، بينما حساب التاجر يوفر أدوات إدارة وعمولات وميزات تشغيلية للتجار والوكلاء.'
     },
     {
-      question: 'هل يمكنني تغيير الباقة لاحقاً؟',
-      answer: 'نعم، يمكنك الترقية أو التغيير إلى أي باقة أخرى في أي وقت، وسيتم احتساب الفرق في السعر.'
+      question: 'هل توجد عمولات على عمليات الشحن؟',
+      answer: 'قد تُطبق عمولات بسيطة حسب المزوّد وطريقة الدفع، وتظهر بوضوح قبل تأكيد الطلب.'
     },
     {
-      question: 'ما هي مدة تطوير المشروع؟',
-      answer: 'تختلف المدة حسب تعقيد المشروع والباقة المختارة، لكن المتوسط يتراوح بين 4-12 أسبوع.'
+      question: 'هل يمكن ترقية الخطة لاحقاً؟',
+      answer: 'نعم، يمكنك الترقية في أي وقت وسيتم احتساب الفرق تلقائياً.'
     },
     {
-      question: 'هل هناك رسوم إضافية خفية؟',
-      answer: 'لا، جميع الأسعار شاملة ولا توجد رسوم خفية. ما تراه هو ما تدفعه بالضبط.'
+      question: 'ما طرق الدفع المتاحة؟',
+      answer: 'ندعم طرقاً متعددة تشمل البطاقات والمحافظ والتحويلات البنكية وفق المنطقة.'
     }
   ];
 
@@ -149,10 +139,10 @@ const PricingPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              باقات <span className="text-yellow-600">تناسب احتياجاتك</span>
+              باقات <span className="text-yellow-600">الحسابات والاشتراكات</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              اختر الباقة المناسبة لمشروعك واحصل على أفضل الحلول التقنية بأسعار تنافسية
+              اختر الباقة الأنسب لاستخدامك واستمتع بخدمات الشحن والبطاقات الرقمية بسهولة وأمان
             </p>
             
             {/* Toggle Annual/Monthly */}
@@ -177,7 +167,7 @@ const PricingPage = () => {
               </span>
               {isAnnual && (
                 <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">
-                  وفر 33%
+                  وفر حتى 20%
                 </span>
               )}
             </div>
@@ -215,12 +205,14 @@ const PricingPage = () => {
                   <div className="mb-6">
                     <div className="flex items-baseline gap-2">
                       <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
-                      <span className="text-lg text-gray-600">ريال</span>
+                      {plan.price && plan.price !== '0' ? <span className="text-lg text-gray-600">ريال</span> : null}
                       <span className="text-gray-500">/ {plan.period}</span>
                     </div>
-                    <div className="text-sm text-gray-500 line-through">
-                      بدلاً من {plan.originalPrice} ريال
-                    </div>
+                    {plan.originalPrice ? (
+                      <div className="text-sm text-gray-500 line-through">
+                        بدلاً من {plan.originalPrice} ريال
+                      </div>
+                    ) : null}
                   </div>
 
                   <ul className="space-y-4 mb-8">
@@ -261,7 +253,7 @@ const PricingPage = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-6">خدمات إضافية</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              عزز باقتك بخدمات إضافية متخصصة لتحصل على حل شامل ومتكامل
+              عزز حسابك بخدمات إضافية متخصصة لتحصل على حل شامل ومتكامل
             </p>
           </div>
 
@@ -278,12 +270,12 @@ const PricingPage = () => {
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{service.name}</h3>
                 <p className="text-gray-600 text-sm mb-4">{service.description}</p>
                 
-                <div className="text-2xl font-bold text-yellow-600 mb-4">
-                  {service.price} <span className="text-sm text-gray-500">ريال</span>
+                <div className="text-lg font-bold text-yellow-600 mb-4">
+                  {service.price}
                 </div>
                 
                 <button className="w-full bg-gray-100 text-gray-900 py-2 px-4 rounded-lg font-medium hover:bg-gray-200 transition-colors">
-                  إضافة للسلة
+                  تواصل معنا
                 </button>
               </div>
             ))}
@@ -297,7 +289,7 @@ const PricingPage = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-6">الأسئلة الشائعة</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              إجابات على أكثر الأسئلة شيوعاً حول باقاتنا وأسعارنا
+              إجابات على أكثر الأسئلة شيوعاً حول حساباتنا وباقاتنا
             </p>
           </div>
 
@@ -320,7 +312,7 @@ const PricingPage = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold mb-6">جاهز للبدء؟</h2>
           <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            احصل على استشارة مجانية لاختيار الباقة المناسبة لمشروعك
+            احصل على استشارة مجانية لاختيار الخطة المناسبة لك
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

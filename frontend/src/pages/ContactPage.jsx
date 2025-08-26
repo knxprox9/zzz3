@@ -77,13 +77,14 @@ const ContactPage = () => {
     }
   ];
 
+  // الخدمات المتاحة على المنصة بدل خدمات "تطوير التطبيقات"
   const services = [
-    'تطوير التطبيقات الذكية',
-    'تطوير المواقع الإلكترونية',
-    'التصميم والواجهات',
-    'الحلول التقنية المتكاملة',
-    'الأمان والحماية',
-    'الاستشارات التقنية',
+    'شحن رصيد وباقات الاتصالات (يمن موبايل، YOU، الإنترنت)',
+    'شحن الألعاب والعملات داخل الألعاب',
+    'البطاقات الرقمية مسبقة الدفع',
+    'الاشتراكات الرقمية (TikTok، Lamma Party Stars، وغيرها)',
+    'شحن وبيع العملات الرقمية',
+    'شراكة/وكالة',
     'أخرى'
   ];
 
@@ -96,11 +97,10 @@ const ContactPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              <span className="text-yellow-600">تواصل معنا</span> اليوم
+              <span className="text-yellow-600">تواصل معنا</span> لخدمات الدفع الإلكتروني
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              نحن هنا لمساعدتك في تحقيق أهدافك التقنية. تواصل معنا لتحصل على استشارة مجانية 
-              وخطة مخصصة لمشروعك
+              نحن هنا لمساعدتك في شحن الرصيد والبطاقات الرقمية والألعاب والاشتراكات بكل سهولة وأمان.
             </p>
           </div>
         </div>
@@ -263,7 +263,7 @@ const ContactPage = () => {
 
                   <div>
                     <label htmlFor="message" className="block text-gray-700 font-medium mb-2">
-                      تفاصيل المشروع *
+                      تفاصيل الطلب *
                     </label>
                     <div className="relative">
                       <MessageSquare className="absolute right-3 top-4 w-5 h-5 text-gray-400" />
@@ -274,7 +274,7 @@ const ContactPage = () => {
                         onChange={handleInputChange}
                         rows="4"
                         className="w-full pr-12 pl-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none transition-colors resize-none"
-                        placeholder="أخبرنا عن مشروعك ومتطلباتك..."
+                        placeholder="أخبرنا بما تريد شحنه أو الخدمة التي تحتاجها..."
                         aria-required="true"
                         required
                       ></textarea>
@@ -310,18 +310,18 @@ const ContactPage = () => {
                     },
                     {
                       icon: CheckCircle,
-                      title: 'استشارة مجانية',
-                      description: 'نقدم استشارة تقنية مجانية لكل مشروع'
+                      title: 'تنفيذ فوري',
+                      description: 'أغلب عمليات الشحن تتم خلال دقائق'
                     },
                     {
                       icon: CheckCircle,
-                      title: 'فريق متخصص',
-                      description: 'خبراء في التطوير والتصميم يعملون على مشروعك'
+                      title: 'فريق مختص',
+                      description: 'خبراء في الدفع الإلكتروني يعملون على طلبك'
                     },
                     {
                       icon: CheckCircle,
-                      title: 'ضمان الجودة',
-                      description: 'نضمن جودة العمل ورضاكم الكامل'
+                      title: 'جودة وموثوقية',
+                      description: 'نضمن جودة الخدمة ورضاكم الكامل'
                     }
                   ].map((item, index) => (
                     <div key={index} className="flex items-start gap-4">
@@ -343,9 +343,9 @@ const ContactPage = () => {
                 
                 <div className="grid grid-cols-2 gap-6">
                   {[
-                    { number: '1000+', label: 'عميل راضٍ' },
-                    { number: '500+', label: 'مشروع مكتمل' },
-                    { number: '15+', label: 'جائزة' },
+                    { number: '120K+', label: 'عملية شحن' },
+                    { number: '2K+', label: 'بطاقة رقمية' },
+                    { number: '300+', label: 'شريك' },
                     { number: '24/7', label: 'دعم متواصل' }
                   ].map((stat, index) => (
                     <div key={index} className="text-center">

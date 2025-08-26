@@ -11,7 +11,8 @@ import {
   Smartphone,
   Shield,
   Award,
-  Users
+  Users,
+  Zap
 } from 'lucide-react';
 
 const Footer = () => {
@@ -51,10 +52,11 @@ const Footer = () => {
     { name: 'Youtube', icon: Youtube, url: 'https://youtube.com', color: 'hover:text-orange-600' }
   ];
 
+  // إحصائيات مخصصة للدفع الإلكتروني
   const stats = [
-    { icon: Users, number: '1000+', label: 'عميل راضٍ' },
-    { icon: Smartphone, number: '500+', label: 'تطبيق مطور' },
-    { icon: Award, number: '15+', label: 'جائزة حاصلة' },
+    { icon: Zap, number: '120K+', label: 'عملية شحن' },
+    { icon: Smartphone, number: '2K+', label: 'بطاقة/رمز رقمي' },
+    { icon: Award, number: '300+', label: 'شريك' },
     { icon: Shield, number: '99.9%', label: 'وقت تشغيل' }
   ];
 
@@ -63,9 +65,9 @@ const Footer = () => {
       {/* Newsletter Section */}
       <div className="bg-gradient-to-r from-yellow-600 to-orange-600 py-16">
         <div className="container mx-auto px-4 text-center">
-          <h3 className="text-2xl font-bold mb-4">ابق على اطلاع بآخر التحديثات</h3>
+          <h3 className="text-2xl font-bold mb-4">اشترك لتصلك العروض</h3>
           <p className="text-lg mb-8 opacity-90">
-            اشترك في نشرتنا الإخبارية لتحصل على أحدث الأخبار والعروض الحصرية
+            انضم إلى قائمتنا البريدية لتصلك أحدث العروض على الشحن والبطاقات الرقمية
           </p>
           <div className="max-w-md mx-auto flex gap-4">
             <input
@@ -109,12 +111,12 @@ const Footer = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold">الأسطورة أونلاين</h2>
-                  <p className="text-gray-400 text-sm">حلول الدفع الإلكتروني</p>
+                  <p className="text-gray-400 text-sm">حلول الدفع الإلكتروني والشحن</p>
                 </div>
               </div>
               
               <p className="text-gray-300 mb-6 leading-relaxed">
-                نحن الأسطورة أونلاين، منصة متخصصة في الدفع الإلكتروني وشحن الرصيد والألعاب والبرامج والبطاقات الإلكترونية.
+                نحن الأسطورة أونلاين، منصة متخصصة في الشحن والدفع الإلكتروني: الاتصالات، الألعاب، البطاقات الرقمية، والاشتراكات.
                 نقدم خدمات آمنة وسريعة على مدار الساعة لجميع عملائنا الكرام.
               </p>
 

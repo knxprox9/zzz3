@@ -8,8 +8,6 @@ import {
   Globe, 
   BarChart3,
   Smartphone,
-  Code,
-  Palette,
   ArrowLeft,
   CheckCircle,
   Star,
@@ -20,109 +18,111 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const FeaturesPage = () => {
+  // مزايا مرتبطة بخدمات الدفع الإلكتروني بدل "تطوير التطبيقات"
   const mainFeatures = [
     {
       icon: Zap,
-      title: 'سرعة في التطوير',
-      description: 'نستخدم أحدث الأدوات والتقنيات لضمان سرعة الإنجاز دون التنازل عن الجودة',
+      title: 'شحن فوري وآلي',
+      description: 'تنفيذ عمليات الشحن والدفع خلال ثوانٍ مع تتبع لحظي لحالة الطلب',
       details: [
-        'منهجية Agile في التطوير',
-        'أدوات تطوير متقدمة',
-        'فريق عمل متخصص',
-        'عمليات مُحسّنة ومجربة'
+        'سرعة تنفيذ عالية',
+        'إشعارات فورية بحالة الطلب',
+        'إدارة طلبات سهلة',
+        'سجل عمليات مفصل'
       ]
     },
     {
       icon: Shield,
-      title: 'أمان عالي',
-      description: 'حماية متقدمة لبيانات التطبيقات والمستخدمين مع أحدث معايير الأمان العالمية',
+      title: 'أمان المدفوعات',
+      description: 'حماية متعددة الطبقات وتشفير كامل لبيانات المعاملات',
       details: [
-        'تشفير البيانات المتقدم',
-        'مراقبة أمنية مستمرة',
-        'اختبارات أمان شاملة',
-        'امتثال للمعايير الدولية'
+        'تشفير وحماية للبيانات',
+        'مكافحة الاحتيال والتحقق الذكي',
+        'مراجعات وتنبيهات أمان',
+        'نسخ احتياطية دورية'
       ]
     },
     {
       icon: Award,
-      title: 'جودة مضمونة',
-      description: 'معايير جودة عالمية واختبارات شاملة لضمان تسليم منتج متميز وخالي من الأخطاء',
+      title: 'موثوقية عالية',
+      description: 'وقت تشغيل مرتفع 99.9% مع استقرار في الخدمة وتجربة سلسة',
       details: [
-        'اختبارات آلية ويدوية',
-        'مراجعة كود شاملة',
-        'ضمان الجودة في كل مرحلة',
-        'معايير جودة ISO'
+        'جاهزية دائمة للخدمة',
+        'تحمل ضغط الطلبات العالية',
+        'دعم احترافي وسريع',
+        'جودة خدمة مضمونة'
       ]
     },
     {
       icon: Users,
-      title: 'دعم مستمر',
-      description: 'فريق دعم متخصص متاح 24/7 لحل أي مشاكل وتقديم المساعدة الفورية',
+      title: 'دعم فني على مدار الساعة',
+      description: 'فريق مختص للرد على الاستفسارات ومتابعة الطلبات 24/7',
       details: [
-        'دعم فني متواصل',
-        'استجابة سريعة',
-        'فريق متخصص',
-        'صيانة دورية'
+        'قنوات تواصل متعددة',
+        'سرعة استجابة',
+        'متابعة الطلبات',
+        'حلول فورية'
       ]
     },
     {
       icon: Globe,
-      title: 'وصول عالمي',
-      description: 'تطبيقات تدعم عدة لغات وأسواق مع التكيف مع المتطلبات المحلية والعالمية',
+      title: 'تغطية مزوّدين واسعة',
+      description: 'دعم يمن موبايل، YOU، الإنترنت، إضافة إلى الألعاب والبطاقات الرقمية',
       details: [
-        'دعم متعدد اللغات',
-        'تكيف ثقافي',
-        'توافق مع الأسواق العالمية',
-        'معايير الوصولية'
+        'يمن موبايل وباقات الإنترنت',
+        'YOU شحن الرصيد والباقات',
+        'خدمات الألعاب والبرامج',
+        'بطاقات رقمية متعددة'
       ]
     },
     {
       icon: BarChart3,
-      title: 'تحليلات متقدمة',
-      description: 'أدوات تحليل قوية لمتابعة الأداء واتخاذ قرارات مدروسة تعتمد على البيانات',
+      title: 'تقارير وشفافية أسعار',
+      description: 'عروض وخصومات دورية مع تقارير أداء ومبيعات مفصلة',
       details: [
-        'تحليلات مستخدمين شاملة',
-        'تقارير أداء مفصلة',
-        'مؤشرات أداء رئيسية',
-        'رؤى تحليلية متقدمة'
+        'تقارير عمليات وشحن',
+        'لوحة متابعة سهلة',
+        'أسعار تنافسية',
+        'عروض وكوبونات'
       ]
     }
   ];
 
+  // فئات تقنية موجهة للخدمات التي تقدمها المنصة
   const technicalFeatures = [
     {
-      category: 'التطوير التقني',
+      category: 'الاتصالات والباقات',
       features: [
-        { name: 'تطوير متجاوب', desc: 'يعمل على جميع الأجهزة والشاشات' },
-        { name: 'برمجة نظيفة', desc: 'كود مُنظم وقابل للصيانة' },
-        { name: 'أداء محسّن', desc: 'سرعة تحميل فائقة' },
-        { name: 'تكامل API', desc: 'ربط سهل مع الأنظمة الخارجية' }
+        { name: 'يمن موبايل', desc: 'شحن الرصيد والباقات وتأكيد فوري' },
+        { name: 'YOU', desc: 'شحن رصيد وباقات الإنترنت' },
+        { name: 'الإنترنت', desc: 'باقات ودفع فواتير/اشتراكات' },
+        { name: 'سجل عمليات', desc: 'توثيق كامل لكل عملية شحن' }
       ]
     },
     {
-      category: 'تجربة المستخدم',
+      category: 'الألعاب والبرامج',
       features: [
-        { name: 'واجهات بديهية', desc: 'سهولة في الاستخدام والتنقل' },
-        { name: 'تصميم جذاب', desc: 'مظهر عصري ومتميز' },
-        { name: 'تفاعل سلس', desc: 'انتقالات وتأثيرات متقنة' },
-        { name: 'إمكانية الوصول', desc: 'متاح لذوي الاحتياجات الخاصة' }
+        { name: 'شحن الألعاب', desc: 'PUBG, Free Fire, PlayStation وغيرها' },
+        { name: 'منصات رقمية', desc: 'TikTok, Lamma Party Stars وغيرها' },
+        { name: 'أكواد تفعيل', desc: 'تسليم فوري وآمن للأكواد' },
+        { name: 'تنبيهات حالة', desc: 'إشعارات بكل تحديث على الطلب' }
       ]
     },
     {
-      category: 'الأمان والحماية',
+      category: 'البطاقات الرقمية',
       features: [
-        { name: 'مصادقة آمنة', desc: 'أنظمة تسجيل دخول محمية' },
-        { name: 'حماية البيانات', desc: 'تشفير وحماية المعلومات' },
-        { name: 'مراقبة مستمرة', desc: 'رصد التهديدات الأمنية' },
-        { name: 'نسخ احتياطية', desc: 'حفظ آمن للبيانات' }
+        { name: 'متاجر التطبيقات', desc: 'Google Play, App Store' },
+        { name: 'منصات الترفيه', desc: 'PlayStation, Xbox, Steam' },
+        { name: 'خدمات اشتراك', desc: 'Netflix, Spotify, VPN... إلخ' },
+        { name: 'تسليم فوري', desc: 'أكواد مضمونة تصل مباشرة' }
       ]
     }
   ];
 
   const stats = [
-    { icon: Users, number: '1000+', label: 'عميل راضٍ', color: 'from-yellow-400 to-orange-500' },
-    { icon: Smartphone, number: '500+', label: 'تطبيق مطور', color: 'from-orange-400 to-orange-600' },
-    { icon: Award, number: '15+', label: 'جائزة حاصلة', color: 'from-yellow-500 to-yellow-700' },
+    { icon: Zap, number: '120K+', label: 'عملية شحن ناجحة', color: 'from-yellow-400 to-orange-500' },
+    { icon: Smartphone, number: '2K+', label: 'بطاقات ورموز متاحة', color: 'from-orange-400 to-orange-600' },
+    { icon: Award, number: '300+', label: 'شريك ومزوّد', color: 'from-yellow-500 to-yellow-700' },
     { icon: Clock, number: '99.9%', label: 'وقت تشغيل', color: 'from-gray-400 to-gray-600' }
   ];
 
@@ -135,10 +135,10 @@ const FeaturesPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              مزايا <span className="text-yellow-600">استثنائية</span>
+              مزايا <span className="text-yellow-600">منصة الدفع الإلكتروني</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              اكتشف المزايا التي تجعلنا الخيار الأول للشركات والأفراد في تطوير الحلول التقنية المتقدمة
+              اكتشف نقاط القوة التي تجعلنا الخيار الأول لشحن الرصيد والباقات والألعاب والبطاقات الرقمية بسرعة وأمان
             </p>
           </div>
         </div>
@@ -178,9 +178,9 @@ const FeaturesPage = () => {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">المزايا التقنية</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">الخدمات التي ندعمها</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              تفاصيل تقنية متقدمة تضمن حصولك على أفضل المنتجات والخدمات في السوق
+              دعم شامل لمزوّدي الاتصالات والألعاب والمنصات الرقمية مع تسليم فوري وآمن
             </p>
           </div>
 
@@ -210,9 +210,9 @@ const FeaturesPage = () => {
       <section className="py-20 bg-gradient-to-br from-gray-800 to-gray-900 text-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-6">أرقام تتحدث عن إنجازاتنا</h2>
+            <h2 className="text-4xl font-bold mb-6">أرقام تعكس ثقة عملائنا</h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              إحصائيات حقيقية تعكس مستوى خبرتنا وثقة عملائنا بنا
+              عمليات شحن ناجحة وتغطية واسعة مع استمرارية عالية في الخدمة
             </p>
           </div>
 
@@ -236,7 +236,7 @@ const FeaturesPage = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-6">لماذا تختارنا؟</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              نحن لسنا مجرد شركة تطوير، بل شريك تقني يساعدك في تحقيق أهدافك وتطلعاتك
+              لسنا مجرد موقع شحن، بل شريك موثوق لتلبية كل احتياجاتك في الدفع الإلكتروني
             </p>
           </div>
 
@@ -246,18 +246,18 @@ const FeaturesPage = () => {
                 {[
                   {
                     icon: Heart,
-                    title: 'شغف بالتميز',
-                    description: 'نتعامل مع كل مشروع بشغف واهتمام شخصي لضمان تحقيق أفضل النتائج'
+                    title: 'التزام بالسرعة والجودة',
+                    description: 'ننفذ عملياتك بسرعة قياسية مع ضمان أعلى درجات الجودة'
                   },
                   {
                     icon: Users,
-                    title: 'فريق متخصص',
-                    description: 'نخبة من المطورين والمصممين ذوي الخبرة والكفاءة العالية'
+                    title: 'فريق دعم متخصص',
+                    description: 'خبراء جاهزون للرد ومساعدتك على مدار الساعة'
                   },
                   {
                     icon: Star,
-                    title: 'سمعة متميزة',
-                    description: 'سجل حافل من المشاريع الناجحة وآراء العملاء الإيجابية'
+                    title: 'ثقة العملاء',
+                    description: 'سجل حافل من الطلبات الناجحة وتقييمات إيجابية'
                   }
                 ].map((reason, index) => (
                   <div key={index} className="flex items-start gap-4">
@@ -276,10 +276,9 @@ const FeaturesPage = () => {
             <div className="text-center">
               <div className="rounded-3xl p-8" style={{background: 'linear-gradient(to bottom right, #FAF8F5, #F5F0E8)'}}>
                 <div className="text-6xl mb-4">🏆</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">التزام بالتميز</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">تميز في الخدمة</h3>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  نلتزم بتقديم أعلى مستويات الجودة والاحترافية في كل مشروع نعمل عليه، 
-                  ونسعى دائماً لتجاوز توقعات عملائنا.
+                  نضمن لك تجربة دفع إلكتروني آمنة وسريعة مع متابعة دقيقة لكل عملية شحن.
                 </p>
                 <div className="flex justify-center items-center gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -296,9 +295,9 @@ const FeaturesPage = () => {
       {/* CTA Section */}
       <section className="py-20 text-white" style={{background: 'linear-gradient(to right, #D6B661, #E8A317)'}}>
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">اكتشف الفرق معنا</h2>
+          <h2 className="text-4xl font-bold mb-6">ابدأ الشحن الآن</h2>
           <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            انضم إلى مئات العملاء الذين اختاروا الأسطورة أونلاين لتحقيق أهدافهم التقنية
+            انضم إلى آلاف المستخدمين الذين اختاروا الأسطورة أونلاين لشحن الرصيد والبطاقات الرقمية
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -306,7 +305,7 @@ const FeaturesPage = () => {
               to="/contact"
               className="bg-white text-orange-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center gap-2"
             >
-              ابدأ مشروعك الآن
+              ابدأ الآن
               <ArrowLeft className="w-5 h-5" />
             </Link>
             
