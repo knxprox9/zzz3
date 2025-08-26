@@ -13,7 +13,6 @@ import {
   Zap,
   MessageCircle,
   ArrowRight,
-  ChevronDown,
 } from 'lucide-react';
 import { footerConfig } from '../config/footer.config';
 
@@ -126,12 +125,12 @@ const TrustBar = () => {
   );
 };
 
-const ColumnsGridDesktop = () => {
+const ColumnsGrid = () => {
   const { links, brand, social } = footerConfig;
   const socials = [Facebook, Twitter, Instagram, Youtube];
 
   return (
-    <div className="py-14 hidden md:block" role="navigation" aria-label="روابط التذييل">
+    <div className="py-14" role="navigation" aria-label="روابط التذييل">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
           {/* Brand */}
@@ -216,47 +215,6 @@ const ColumnsGridDesktop = () => {
   );
 };
 
-const ColumnsAccordionMobile = () => {
-  const { links } = footerConfig;
-  const groups = [links.services, links.accounts, links.support, links.legal];
-  const [open, setOpen] = useState(null);
-
-  return (
-    <div className="py-6 md:hidden" role="navigation" aria-label="روابط التذييل للجوال">
-      <div className="container mx-auto px-4">
-        {groups.map((col, idx) => {
-          const id = `footer-acc-${idx}`;
-          const isOpen = open === idx;
-          return (
-            <div key={col.title} className="border-b border-gray-800/40">
-              <button
-                className="w-full flex items-center justify-between py-3 text-left text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
-                aria-expanded={isOpen}
-                aria-controls={id}
-                onClick={() => setOpen(isOpen ? null : idx)}
-              >
-                <span className="font-semibold">{col.title}</span>
-                <ChevronDown className={`w-5 h-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
-              </button>
-              <div id={id} hidden={!isOpen} className="pb-3">
-                <ul className="space-y-2">
-                  {col.items.map((link) => (
-                    <li key={link.name}>
-                      <Link to={link.path} className="block py-1 text-gray-300 hover:text-yellow-400">
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
 const QuickLinks = () => {
   const { quickLinks } = footerConfig;
   return (
@@ -322,10 +280,8 @@ const Footer = () => {
       <ActionStrip />
       <Newsletter />
       <TrustBar />
-      {/* Desktop layout */}
-      <ColumnsGridDesktop />
-      {/* Mobile accordion */}
-      <ColumnsAccordionMobile />
+      {/* Grid for all viewports (بدون أكورديون) */}
+      <ColumnsGrid />
       <QuickLinks />
       <BottomBar />
       {/* Mobile CTA fixed bar */}
