@@ -54,6 +54,7 @@ export const footerConfig = {
         { name: 'مركز المساعدة', path: '/help-center' },
         { name: 'الأسئلة الشائعة', path: '/faq' },
         { name: 'حالة الطلب', path: '/order-status' },
+        { name: 'من نحن', path: '/about' },
         { name: 'اتصل بنا', path: '/contact' },
       ],
     },
